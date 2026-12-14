@@ -1,7 +1,9 @@
 resource "aws_kms_key" "secure_env_vars" {}
 
 module "aws_ec2_asg_worker_pool" {
-  source = "git::https://github.com/spacelift-io/terraform-aws-spacelift-workerpool-on-ec2.git?ref=v8.0.0"
+  source = "git::https://github.com/spacelift-io/terraform-aws-spacelift-workerpool-on-ec2.git?ref=v10.0.0"
+
+  worker_comms_url = "https://app.spacelift.io"
 
   env_vars = {
     SPACELIFT_TOKEN = {
@@ -39,7 +41,7 @@ module "aws_ec2_asg_worker_pool" {
     max_terminate = 5
     architecture  = var.ami_architecture
     timeout       = 60
-    version       = "v3.0.0"
+    version       = "latest"
   }
 
   instance_refresh = {
